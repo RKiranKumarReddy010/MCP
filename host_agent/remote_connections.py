@@ -68,7 +68,7 @@ class RemoteConnections:
         try:
             # Create A2A client from agent card
             client = await A2AClient.get_client_from_agent_card_url(
-                self.http_client, agent_url
+                self.httpx_client, agent_url
             )
 
             # Send A2A message

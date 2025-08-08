@@ -147,11 +147,13 @@ def main(with_host: bool) -> None:
         # Start all specified agents
         for agent_name in agents_to_start:
             config = AGENT_CONFIGS[agent_name]
+            venv_python = Path(sys.executable)  # This will point to the Python running start_agents.py
             cmd = [
-                "python", "-m", config["module"],
+                str(venv_python), "-m", config["module"],
                 "--host", config["host"],
                 "--port", str(config["port"])
             ]
+
             
             print(f"🚀 Starting {agent_name} agent with command: {' '.join(cmd)}")
             
@@ -163,11 +165,14 @@ def main(with_host: bool) -> None:
             
             # Use Popen to start the process without blocking, redirect output to log files
             with open(stdout_log, 'w') as stdout_file, open(stderr_log, 'w') as stderr_file:
+                os.environ["PYTHONPATH"] = "C:/Users/dell/Documents/GitHub/GOOGLE-ADK"
                 process = subprocess.Popen(
                     cmd,
                     stdout=stdout_file,
                     stderr=stderr_file,
-                    text=True
+                    text=True,
+                    cwd="C:/Users/dell/Documents/GitHub/GOOGLE-ADK",
+                    env=os.environ.copy()  # Ensure the environment is copied
                 )
                 processes[agent_name] = process
 

@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 @click.option(
     "--host",
     "host",
-    default=os.getenv("A2A_NOTION_HOST", "localhost"),
+    default=os.getenv("A2A_NOTION_HOST", "0.0.0.0"),
     show_default=True,
     help="Host for the Notion agent server."
 )
