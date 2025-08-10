@@ -165,13 +165,13 @@ def main(with_host: bool) -> None:
             
             # Use Popen to start the process without blocking, redirect output to log files
             with open(stdout_log, 'w') as stdout_file, open(stderr_log, 'w') as stderr_file:
-                os.environ["PYTHONPATH"] = "C:/Users/dell/Documents/GitHub/GOOGLE-ADK"
+                os.environ["PYTHONPATH"] = "C:/Users/KIRAN/Documents/GOOGLE-ADK"
                 process = subprocess.Popen(
                     cmd,
                     stdout=stdout_file,
                     stderr=stderr_file,
                     text=True,
-                    cwd="C:/Users/dell/Documents/GitHub/GOOGLE-ADK",
+                    cwd="C:/Users/KIRAN/Documents/GOOGLE-ADK",
                     env=os.environ.copy()  # Ensure the environment is copied
                 )
                 processes[agent_name] = process
